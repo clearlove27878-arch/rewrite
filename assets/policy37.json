@@ -1,0 +1,23 @@
+{
+  "empty_min": 0.57,
+  "repeat_min": 0.74,
+  "context_gain": 0.08,
+  "priority_mixed": 0.45,
+  "novel_focus": 0.67,
+  "novel_detail": 0.68,
+  "novel_explain": 0.67,
+  "relation_margin": 0.79,
+  "min_alignment": 0.075,
+  "action_load": 6,
+  "transition_min": 0.12,
+  "prior_threshold": 3.4919921875000015,
+  "types": [
+    "主体",
+    "因果",
+    "条件",
+    "统计",
+    "认知",
+    "时序",
+    "推测"
+  ]
+}

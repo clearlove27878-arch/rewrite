@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';img-src data:;base-uri 'none';form-action 'none'"><title>写作审读</title>
+<style>/*VENDORCSS*/</style><style>
+#rhythm{padding:18px 24px 12px;margin:12px 0 16px}
+#rhythm h2{margin:0}#curve{min-width:0;width:100%;overflow:hidden}#readout{color:#30515b}
+.key{font-weight:600;color:#157362}.key:before{content:"";display:inline-block;width:18px;border-top:3px solid;margin-right:7px;vertical-align:middle}#newKey{color:#ac4e22}
+@media(max-width:650px){#rhythm{padding:15px 10px}#readout{width:100%}}
+
+*{box-sizing:border-box}body{--ink:#1b333b;--green:#08665a;--line:#d8dedb;--bg:#f5f6f2;color:var(--ink);background:var(--bg);margin:0;font:16px/1.6 "Microsoft YaHei",sans-serif}
+header{background:#153f42;color:white}header>div,main{max-width:1370px;padding:0 4vw;margin:auto}header>div,.row,.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{min-height:70px}header strong{font-size:22px;letter-spacing:2px}header b{color:#b5e5ce;letter-spacing:1px}header button{border-color:#88b8ac;background:transparent;color:white}header button:hover{background:#305c59}button,input,select,textarea,.btn{font:inherit;color:inherit;padding:8px 14px;border:1px solid #c9d2ce;background:white;border-radius:8px}button,.btn{cursor:pointer}button:hover,.btn:hover{background:#ecf4f1}button:focus-visible{outline:3px solid #e09744}button:disabled{opacity:.6;cursor:auto}.on,.on:hover,.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}.sp{flex:1}.brand{display:grid;place-items:center;color:#153f42;background:#b6edc9;width:35px;height:35px;border-radius:10px;font:bold 23px Georgia}
+main{margin:26px auto 100px}h1{font:700 clamp(25px,2.4vw,35px)/1.35 "SimSun",serif;overflow-wrap:anywhere;margin:0 0 10px}h2{font-size:19px;margin:0 0 14px}#meta{color:#456064}.panel,article{background:white;border:1px solid var(--line);border-radius:14px}.overview{margin:22px 0 18px;display:grid;grid-template-columns:1.4fr 1fr;overflow:hidden}.overview>div{padding:22px 25px}.overview>div+div{border-left:1px solid var(--line)}.stat{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.stat strong{display:block;font:600 27px/1.45 Georgia,"Microsoft YaHei";font-variant-numeric:tabular-nums}.stat span{color:#466063}.bar{display:grid;grid-template-columns:125px 1fr 60px;align-items:center;gap:8px;margin:10px 0}.bar i{height:10px;background:#e9eee9;border-radius:8px;overflow:hidden}.bar u{height:100%;display:block;background:#23786b;border-radius:8px}.bar b{text-align:right}
+.nav{padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2;gap:8px;border-bottom:1px solid var(--line)}#search{width:190px;flex:1;min-width:138px}.layout{display:grid;grid-template-columns:235px 1fr;gap:22px;margin:16px 0;align-items:start}aside{padding:17px;position:sticky;top:94px;max-height:calc(100vh - 122px);overflow:auto}#map{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#map button{padding:6px 0;font-variant-numeric:tabular-nums}.dim{opacity:.35}.active{outline:2px solid #165750;outline-offset:2px}#map .s3,.red{color:#9a322b;background:#ffe5df;border-color:#e8bdac}#map .s2,.amber{color:#7d4810;background:#fff1d4;border-color:#edcf9c}#map .s1,.blue{background:#e9f2ff;color:#325b82;border-color:#cbd9ef}.teal{background:#e5f4ec;color:#116354}#map .s0{background:white;color:#385650}.legend{margin:14px 0 5px;display:flex;gap:6px;flex-wrap:wrap}.badge{padding:3px 9px;border-radius:6px;display:inline-block}.sub{color:#465d60}section{min-width:0}article{margin-bottom:14px;scroll-margin-top:92px;padding:22px 25px}article.focus{border-color:#207165;box-shadow:0 0 0 1px #207165}.label{font-weight:bold;color:#325655}.body{white-space:pre-wrap;font:19px/1.95 "SimSun","Noto Serif CJK SC",serif;overflow-wrap:anywhere;margin:13px 0 10px;color:#10282e}.advice{padding:9px 14px;border-left:3px solid #26816d;background:#eff6f2;margin:10px 0}.advice.extra{border-color:#7d9dc6;background:#f0f5fa}.advice b{margin-right:12px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}.compare>div{min-width:0}.compare .body{font-size:18px;margin-top:7px}.compare>div+div{border-left:1px solid var(--line);padding-left:23px}del{color:#843830;background:#ffe3db;text-decoration-thickness:1px}ins{background:#cff1dc;color:#075541;text-decoration:none}.foot{margin-top:14px}.foot button{padding:5px 11px}.memo{width:100%;margin-top:12px;resize:vertical}.bars{height:28px;display:flex;align-items:end;gap:3px;max-width:210px}.bars i{width:6px;min-width:2px;border-radius:2px;background:#77ad9c}.bars .edge{background:#cc783a}.tip{background:#fff5e0;color:#724818;padding:14px 18px;border-radius:10px;margin:15px 0}dialog{width:min(760px,95%);border:0;border-radius:14px;padding:25px;color:var(--ink)}dialog::backdrop{background:#11292fb0}dialog textarea{width:100%;height:48vh;margin:12px 0}.notice{padding:10px 16px;background:#143e41;color:white;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:8px;z-index:9}.note{margin-top:18px}details{margin:10px 0}summary{cursor:pointer;color:var(--green)}.empty{padding:30px;text-align:center}
+@media(max-width:950px){.layout{display:block}.overview{grid-template-columns:1fr}.overview>div+div{border-left:0;border-top:1px solid var(--line)}aside{position:static;max-height:235px;margin-bottom:16px}#map{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}.nav{position:static}article{scroll-margin-top:12px}header>div{padding-block:12px}}@media(max-width:640px){.compare{display:block}.compare>div+div{border:0;padding:0}.stat{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:22px}article,.overview>div{padding:16px}.bars{max-width:150px}.bar{grid-template-columns:111px 1fr 54px}}@media print{header,.nav,aside,.foot,dialog,.notice{display:none}.layout{display:block}.overview{break-inside:avoid}article{break-inside:avoid}.body{font-size:12pt}main{padding:0}}
+.cuts{margin:18px 0;padding:18px 24px;background:#fff;border-left:4px solid #0c7162}
+.cuts h2{margin:0}.cuts details{border-top:1px solid #dae4e0;margin:12px 0 0;padding-top:10px}.cuts summary{cursor:pointer;font-weight:600;color:#174944;overflow-wrap:anywhere}.cuts .row{margin-bottom:12px}.cuts .before,.cuts .kept,.cuts .proof,.cuts .preview{padding:10px 14px;overflow-wrap:anywhere;font-size:17px;line-height:1.9}.cuts .before{background:#fff1e9;text-decoration:line-through;color:#84391a}.cuts .kept{background:#e9f6f1;color:#06493e}.cuts .preview{white-space:pre-wrap}.cuts .proof{background:#f5f7f6}.cuts .counter{color:#0c6357}.cuts [data-at]{margin-top:10px}
+@media(max-width:650px){.cuts{padding:12px}.cuts .preview{padding:5px}.cuts summary{font-size:16px}}
+.cuts .before{background:#f7f8f6;color:var(--ink);text-decoration:none}.cuts .before del{background:#ffe1d6;color:#863719;text-decoration-thickness:1.5px}.cuts .before.restored del{text-decoration:none;background:transparent;color:inherit}
+.workpanel{margin:20px 0 12px;padding:16px 22px;border-left:4px solid #17645b}.workpanel summary{cursor:pointer;color:#11554f;font-weight:700;font-size:18px}.workpanel .reading{max-width:45em;margin:20px auto;font:19px/2 "Songti SC",SimSun,serif;white-space:pre-wrap;overflow-wrap:anywhere}.workpanel p{margin:10px 0;line-height:1.75;color:#2d4449}.workpanel .why{padding:10px 15px;border-radius:8px;background:#fff5df;color:#63440f}.workpanel[open]{padding-bottom:22px}.workpanel summary:hover{color:#0b765c}
+@media(max-width:650px){.workpanel{padding:14px}.workpanel .reading{font-size:18px}}
+</style>
+<header><div><span class="brand">文</span><strong>写作审读</strong><b>R37</b><span class="sp"></span><button id="job">返修要求</button><button id="imp">导入批注</button><button id="exp">导出反馈</button><input type="file" id="upload" accept=".json" hidden></div></header>
+<main><h1 id="title"></h1><div id="meta"></div><div id="cuts" hidden></div><div class="overview panel"><div><h2 id="stathead"></h2><div class="stat" id="stats"></div></div><div><h2>本稿复核重点</h2><div id="weights"></div></div></div>
+<section id="rhythm" class="panel"><div class="row"><h2>句长与段落</h2><select aria-label="选择对照段" id="seg" style="font:inherit;padding:.35em;color:#174c48;background:white;border:1px solid #9bbab7;border-radius:6px;max-width:100%"><option value="all">全文 · 各稿独立句序</option></select><span class="key">初稿</span><span id="newKey" class="key">返修稿</span><div class="sp"></div><div id="readout">按句序查看字数，点击定位原段</div></div><div id="curve"></div><div id="excerpt" style="font-size:17px;line-height:1.9;overflow-wrap:anywhere"></div></section><div id="outcome"></div>
+<div class="nav"><button id="all" class="on">全文</button><button id="flag">需复读</button><button id="change">有改动</button><button id="rated">已批注</button><input id="search" placeholder="在两稿中查找" aria-label="查找原句"><button id="prev" aria-label="上一段">↑</button><button id="next" aria-label="下一段">↓</button></div>
+<div class="layout" style="scroll-margin-top:88px"><aside class="panel"><h2 id="navtitle">段落定位</h2><div id="map"></div><div class="legend"><span class="badge red">冲突</span><span class="badge amber">建议</span><span class="badge blue">复读</span></div><div id="tally" class="note"></div><div id="scope" class="sub note"></div></aside><section id="body"></section></div></main>
+<dialog id="dialog"><h2>交给执笔模型</h2><textarea readonly id="prompt"></textarea><div class="row"><button id="copy" class="primary">复制要求</button><button id="close">关闭</button></div></dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+<script>/*VENDORJS*/</script><script>
+const d=/*PAYLOAD*/, $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
+let filter='all',selected=0,visible=[],notes={},timer,dirty=false;
+const say=t=>{clearTimeout(timer);$('notice').textContent=t;$('notice').hidden=false;timer=setTimeout(()=>$('notice').hidden=true,3000)};
+$('title').textContent=document.title=d.title;
+$('meta').textContent=(d.genre=='E'?'经济学论文':'小说')+'　/　'+(d.after?'初稿与返修稿对照':'原稿审读')+'　/　本地离线';
+$('stathead').textContent=d.after?'初稿 → 返修稿':'全文概况';
+$('stats').innerHTML=['正文净字数','句数','非空段','十字内短句','连续短句最长','最长句字数'].map((v,i)=>'<div><span>'+v+'</span><strong>'+d.stats[i]+(d.after?' → '+d.after[i]:'')+'</strong></div>').join('');
+$('weights').innerHTML=Object.entries(d.weight).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="bar"><span>'+esc(k)+'</span><i><u style="width:'+v*100+'%"></u></i><b>'+(100*v).toFixed(1)+'%</b></div>').join('');
+$('scope').textContent=d.scope;
+$('navtitle').textContent=d.grouped?'场景定位':'段落定位';
+$('job').disabled=!d.task;$('change').hidden=!d.after;
+$('flag').textContent='需复读 '+d.rows.filter(r=>r.level).length
+if(d.after){const t=d.trial,a=[...t.阻断,...t.需复读];$('outcome').innerHTML='<div class="tip"><b>整稿建议　'+esc(t.建议)+'</b>　'+esc(a.join(' · ')||'请结合上下文决定采用哪些修改。')+'</div>'}
+const issue=(x,e)=>'<div class="advice'+(e?' extra':'')+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';
+function terms(r){
+ if(!r.gloss?.length)return '';
+ return '<details><summary>经济学词库 · 本段 '+r.gloss.length+' 项</summary>'+r.gloss.map(v=>'<div class="advice"><b>'+esc(v[0])+'</b>'+esc(v[1])+' · '+esc(v[4])+' · 见于 '+esc(v[2])+' 篇 / '+esc(v[3])+' 刊<br>'+esc(v[5])+(v[6]?'<div class="sub">出处示例　'+esc(v[6])+'</div>':'')+'</div>').join('')+'</details>';
+}
+function article(r){
+const lab=d.grouped?'场景 '+r.i+'　原段 '+r.loc:'第 '+r.i+' 段';
+const vote=notes[r.i]||{},opts=d.after?['原稿好','相当','改稿好','都需改']:['保留','局部改','重写'];
+let text=r.changed?'<div class="compare"><div><b>初稿</b><p class="body">'+r.left+'</p></div><div><b>返修稿</b><p class="body">'+r.right+'</p></div></div>':'<p class="body">'+esc(r.text)+'</p>';
+return '<article id="p'+r.i+'"><div class="row"><span class="label">'+lab+'</span>'+(r.protected?'<span class="badge teal">已保护</span>':'')+(r.level?'<span class="badge '+['','blue','amber','red'][r.level]+'">'+['','复读','建议','核对冲突'][r.level]+'</span>':'')+(r.selected?'<span class="badge teal">返修目标</span>':'')+'<div class="sp"></div><span class="sub">初稿句长</span><div class="bars" title="'+r.lens.join(' / ')+'">'+r.lens.slice(0,40).map(z=>'<i title="'+z+' 字" class="'+(z<=10||z>60?'edge':'')+'" style="height:'+Math.min(28,3+z*.43)+'px"></i>').join('')+'</div></div>'+text+r.issues.map(x=>issue(x,false)).join('')+r.extra.map(x=>issue(x,true)).join('')+terms(r)+'<div class="row foot">'+opts.map((v,i)=>'<button data-vote="'+v+'" data-i="'+r.i+'" class="'+(vote.vote===v?'on':'')+'">'+v+'</button>').join('')+'<span class="sp"></span><button data-note="'+r.i+'">写批注</button></div><textarea class="memo" rows="3" aria-label="第'+r.i+'段批注" placeholder="哪一句需要保留，哪里还需改动？" id="m'+r.i+'" data-i="'+r.i+'" '+(vote.text?'':'hidden')+'>'+esc(vote.text||'')+'</textarea></article>'
+}
+function touched(i){return notes[i]&&(notes[i].vote||notes[i].text)}
+function tally(){$('tally').textContent='显示 '+visible.length+' / '+d.rows.length+'　已评 '+d.rows.filter(r=>touched(r.i)).length}
+function paint(){
+ const q=$('search').value.trim().toLowerCase();
+ visible=d.rows.filter(r=>(filter==='all'||filter==='flag'&&r.level||filter==='change'&&r.changed||filter==='rated'&&touched(r.i))&&(!q||[r.text,r.changed?r.plain:'',...r.issues.flat(),...r.extra.flat()].join(' ').toLowerCase().includes(q)));
+ $('body').innerHTML=visible.map(article).join('')||'<div class="panel empty">没有符合条件的段落</div>';
+ let ids=new Set(visible.map(r=>r.i));
+ $('map').innerHTML=d.rows.map(r=>'<button class="s'+r.level+(ids.has(r.i)?'':' dim')+'" data-id="'+r.i+'">'+r.i+'</button>').join('');
+ selected=0;tally();
+}
+function go(i){
+ if(!$('p'+i)){$('search').value='';$('all').click()}
+ if(!$('p'+i))return;
+ document.querySelectorAll('.active,.focus').forEach(e=>e.classList.remove('active','focus'));
+ selected=i;$('p'+i).classList.add('focus');$('p'+i).scrollIntoView({block:'start'});const btn=document.querySelector('[data-id="'+i+'"]');btn.classList.add('active');
+ if(innerWidth>950){const aside=btn.closest('aside');if(btn.getBoundingClientRect().bottom>aside.getBoundingClientRect().bottom||btn.getBoundingClientRect().top<aside.getBoundingClientRect().top)aside.scrollTop+=btn.getBoundingClientRect().top-aside.getBoundingClientRect().top-80}
+}
+$('map').onclick=e=>{if(e.target.dataset.id)go(+e.target.dataset.id)};
+for(const id of ['all','flag','change','rated'])$(id).onclick=()=>{$(filter).classList.remove('on');filter=id;$(filter).classList.add('on');paint();if(scrollY>350)document.querySelector('.layout').scrollIntoView({block:'start'})};
+function step(k){let j=visible.findIndex(r=>r.i==selected);if(visible.length)go(visible[(j<0?(k>0?0:visible.length-1):(j+k+visible.length)%visible.length)].i)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('search').oninput=()=>{paint();if(visible.length&&scrollY>350)go(visible[0].i)};
+$('body').onclick=e=>{const a=e.target.dataset;if(a.note){let m=$('m'+a.note);m.hidden=!m.hidden;if(!m.hidden)m.focus()}else if(a.vote){const n=notes[a.i]??={};n.vote=n.vote===a.vote?'':a.vote;dirty=true;e.target.parentElement.querySelectorAll('[data-vote]').forEach(b=>b.classList.toggle('on',b.dataset.vote===n.vote));tally()}};
+$('body').oninput=e=>{if(e.target.matches('.memo')){(notes[e.target.dataset.i]??={}).text=e.target.value;dirty=true;tally()}};
+$('exp').onclick=()=>{const rows=d.rows.filter(r=>touched(r.i)).map(r=>({i:r.i,original:r.text,revision:r.changed?r.plain:r.text,...notes[r.i]}));if(!rows.length){say('还没有评分或批注');return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'R37',doc:d.doc,pair:d.pair,genre:d.genre,rows},null,2)],{type:'application/json'}));a.download='R37_'+d.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,44)+'_人工反馈.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);dirty=false;say('已导出 '+rows.length+' 段反馈')};
+$('imp').onclick=()=>$('upload').click();$('upload').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(x.doc!==d.doc||x.pair!==d.pair||x.genre!==d.genre||!Array.isArray(x.rows))throw Error();let cp={...notes};for(const z of x.rows){if(!Number.isInteger(z.i)||!d.rows[z.i-1]||z.original!==d.rows[z.i-1].text)throw Error();if(!touched(z.i))cp[z.i]={vote:String(z.vote||''),text:String(z.text||'')}}notes=cp;paint();say('反馈已合并，保留本页已有批注')}catch{say('反馈与本次稿件不匹配')}e.target.value=''};
+$('job').onclick=()=>{$('prompt').value=d.task;$('dialog').showModal()};$('close').onclick=()=>$('dialog').close();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(d.task);$('dialog').close();say('已复制返修要求')}catch{$('prompt').select();if(document.execCommand('copy'))$('dialog').close()}};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});paint()
+let chart=null,observer=null;
+const selector=$('seg');
+for(const r of d.rows){const opt=new Option('第 '+r.i+(d.grouped?' 场':' 段')+(r.marked?' · '+r.role:''),String(r.i));selector.add(opt)}
+selector.onchange=drawRhythm;
+function drawRhythm(){
+ if(observer)observer.disconnect();if(chart)chart.destroy();chart=null;
+ $('excerpt').textContent='';$('readout').textContent='按句序浏览，点击原句定位';
+ const subset=d.rows.filter(r=>selector.value==='all'||r.i===Number(selector.value));
+ const rhs=[];for(let r of subset)for(let t of r.edits)rhs.push({n:t.replace(/[^\p{L}\p{N}_]/gu,'').length,i:r.i,t});
+
+ const wrap=$('rhythm'),box=$('curve'),points=[];
+ for(let r of subset)r.lens.forEach((n,k)=>points.push({n,i:r.i,t:r.sentences[k]}));
+ if(!points.length||typeof uPlot!=='function'){wrap.hidden=true;return}
+ if(points.length===1&&(!d.after||rhs.length<=1)){$('readout').textContent='本段仅一句';$('excerpt').textContent=points[0].t+(d.after?' → '+(rhs[0]?.t||''):'');return}
+ const x=points.map((_,j)=>j+1),s1=points.map(p=>p.n),s2=rhs.map(p=>p.n),two=!!s2.length&&!!d.after,labels=$('readout');
+ const entries=[x,s1],set=[{}, {stroke:'#157362',width:2,points:{show:points.length<44,size:5},paths:uPlot.paths.linear()}];
+ if(two){
+  set.push({stroke:'#ba5a2a',width:2,points:{show:s2.length<44,size:5}});
+  while(x.length<s2.length){x.push(x.length+1);s1.push(null)}
+  while(s2.length<x.length)s2.push(null);entries.push(s2)
+ }else $('newKey').hidden=true;
+ const props={width:Math.max(230,box.clientWidth),height:158,legend:{show:false},scales:{x:{time:false},y:{range:(u,min,max)=>[0,Math.max(10,Math.ceil(max/10)*10)]}},series:set,
+  cursor:{drag:{x:false,y:false},y:false},axes:[{font:'16px "Microsoft YaHei"',stroke:'#3f5c60',grid:{show:false},size:33,space:64,values:(u,vs)=>vs.map(v=>Number.isInteger(v)?v:'')},{font:'16px "Microsoft YaHei"',stroke:'#3f5c60',size:50,grid:{stroke:'#e4ebe6',width:1}}],
+  hooks:{setCursor:[u=>{let k=u.cursor.idx;if(k==null)return;let a=points[k],b=two?rhs[k]:null;labels.textContent='各稿第 '+(k+1)+' 句';let card=$('excerpt');card.replaceChildren();for(let [p,name] of [[a,'初稿'],[b,'返修稿']])if(p){let line=document.createElement('div');let button=document.createElement('button');button.textContent=name+' · '+p.i+' 段 · '+p.n+' 字';button.onclick=()=>go(p.i);line.append(button,document.createTextNode('　'+p.t));card.append(line)}}]}};
+ const u=new uPlot(props,entries,box);chart=u;
+ u.over.style.cursor='pointer';
+ u.over.addEventListener('click',()=>{let k=u.cursor.idx;let id=points[k]?.i??rhs[k]?.i;if(id)go(id)});
+ let resize=new ResizeObserver(()=>{if(box.clientWidth>100&&Math.abs(u.width-box.clientWidth)>1)u.setSize({width:box.clientWidth,height:158})});resize.observe(box);observer=resize
+}
+try{drawRhythm()}catch(err){$('rhythm').hidden=true;console.error(err)}
+function cutPreview(block,n){
+ const wrap=document.createElement('section');wrap.className='panel cuts';
+ const ch=block.groups,all=[...block.src];
+ let enabled=ch.map(()=>true);
+ const generated=()=>{
+   let out=[],pos=0;
+   ch.forEach((e,i)=>{
+    if(all.slice(e.a,e.b).join('')!==e.old||pos>e.a)throw new Error('请重新生成同一版本的删节记录');
+    out.push(all.slice(pos,e.a).join(''),enabled[i]?e.new:e.old);pos=e.b
+   });
+   out.push(all.slice(pos).join(''));return out.join('');
+ };
+ wrap.innerHTML='<div class="row"><h2>'+esc(block.name)+'删节</h2><b class="counter"></b><span class="sp"></span><button class="switch">全部还原</button><button class="save primary">下载所选正文</button></div>'+
+  ch.map((e,i)=>'<details><summary>第 '+e.i+' 段　'+esc(e.old.slice(0,35))+(e.old.length>35?'…':'')+'</summary><div class="row"><button data-at="'+i+'">还原这句</button><b class="cutstate"></b></div><div class="before">'+esc(e.old)+'</div><div class="kept"></div><p>'+esc(e.why)+'</p><p class="proof">依据　'+esc(e.proof)+'</p></details>').join('')+
+  '<details><summary>阅读所选正文</summary><div class="preview"></div></details>';
+ const boxes=[...wrap.querySelectorAll('[data-at]')];
+ boxes.forEach((el,i)=>{
+   let src=[...ch[i].old],cursor=0,target=el.closest('details').querySelector('.before');
+   target.replaceChildren();
+   for(const [a,b]of ch[i].spans){target.append(src.slice(cursor,a).join(''));const mark=document.createElement('del');mark.textContent=src.slice(a,b).join('');target.append(mark);cursor=b}
+   target.append(src.slice(cursor).join(''))
+ });
+ function refresh(){
+   boxes.forEach((v,i)=>{
+    v.textContent=enabled[i]?'还原这句':'采用删节';
+    v.closest('details').querySelector('.before').classList.toggle('restored',!enabled[i]);
+    v.closest('details').querySelector('.cutstate').textContent=enabled[i]?'已选删节':'已还原';
+    v.closest('details').querySelector('.kept').textContent=enabled[i]?(ch[i].new||'删去整句'):ch[i].old;
+   });
+   wrap.querySelector('.switch').textContent=enabled.some(Boolean)?'全部还原':'全部采用';
+   wrap.querySelector('.counter').textContent='采用 '+enabled.filter(Boolean).length+' / '+ch.length+' 句';
+   wrap.querySelector('.preview').textContent=generated();
+ }
+ boxes.forEach((el,i)=>el.onclick=()=>{enabled[i]=!enabled[i];refresh()});
+ wrap.querySelector('.switch').onclick=()=>{enabled.fill(!enabled.some(Boolean));refresh()};
+ wrap.querySelector('.save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([generated()],{type:'text/plain;charset=utf-8'}));
+  a.download='R37_'+block.name+'_选定正文.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ };
+ refresh();$('cuts').appendChild(wrap);$('cuts').hidden=false
+}
+d.cuts.forEach(cutPreview);
+if(d.working){
+ const t=d.working,panel=document.createElement('details');
+ panel.className='panel workpanel';panel.id='working';
+ const summary=document.createElement('summary');
+ const accepted=t.accepted.length,retained=Object.keys(t.kept).length;
+ summary.textContent='阅读分段试读稿　'+accepted+' 处采用返修'+(retained?'　'+retained+' 处保留底稿':'');
+ panel.append(summary);
+ for(const [i,why] of Object.entries(t.kept)){
+   const p=document.createElement('p');p.className='why';p.textContent=(d.grouped?'场景 ':'第 ')+i+(d.grouped?'　':' 段　')+'保留底稿。'+why.join('。');
+   panel.append(p);
+ }
+ const words=document.createElement('div');words.className='reading';words.textContent=t.text;panel.append(words);
+ const bar=document.createElement('div');bar.className='row';
+ const save=document.createElement('button');save.className='primary savework';save.textContent='下载试读稿';
+ save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.text],{type:'text/plain;charset=utf-8'}));a.download='R37_分段试读.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ const compare=document.createElement('button');compare.textContent='核对原稿与回稿';compare.onclick=()=>{panel.open=false;$('body').scrollIntoView({block:'start'})};
+ bar.append(save,compare);panel.append(bar);$('cuts').before(panel);
+}
+
+</script></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文写作审读 · R37"
+  short_description: "中文经济学论文与小说审读，按证据删节冗余限定，复核人物认知与详略"
+  default_prompt: "用 $zh-writing-review 审读这份文稿，标出需要复读的段落，保留语气和原始证据。"
