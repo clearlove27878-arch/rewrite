@@ -1,7 +1,10 @@
 $ErrorActionPreference='Stop'
-$cfg=Join-Path $HOME '.config\zh-writing-review\python.txt'
-$candidates=@($env:ZH_WRITING_PYTHON,(Join-Path $PSScriptRoot '..\.venv\Scripts\python.exe'))
-if (Test-Path -LiteralPath $cfg -PathType Leaf) {$candidates+=((Get-Content -LiteralPath $cfg -Raw -Encoding UTF8).Trim())}
+$configs=@('.config\rewrite\python.txt','.config\zh-writing-review\python.txt')
+$candidates=@($env:REWRITE_PYTHON,$env:ZH_WRITING_PYTHON,(Join-Path $PSScriptRoot '..\.venv\Scripts\python.exe'))
+foreach ($relative in $configs) {
+  $cfg=Join-Path $HOME $relative
+  if (Test-Path -LiteralPath $cfg -PathType Leaf) {$candidates+=((Get-Content -LiteralPath $cfg -Raw -Encoding UTF8).Trim())}
+}
 $runner=$candidates|Where-Object {$_ -and (Test-Path -LiteralPath $_ -PathType Leaf)}|Select-Object -First 1
 if (!$runner){$runner=(Get-Command python -CommandType Application -ErrorAction Stop|Select-Object -First 1).Source}
 $command='review.py'

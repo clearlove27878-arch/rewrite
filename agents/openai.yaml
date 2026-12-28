@@ -1,4 +1,6 @@
 interface:
-  display_name: "中文写作审读 · R40"
-  short_description: "中文经济学论文与小说审读，核对跨段承接与重复限定，复核人物认知与详略"
-  default_prompt: "用 $zh-writing-review 审读这份文稿，标出需要复读的段落，保留语气和原始证据。"
+  display_name: "AI改写工具"
+  short_description: "审读和改写中文论文与小说，核对论证、人物视角与叙事节奏，保留作者语气"
+  default_prompt: "用 $rewrite 审读并改写这份文稿，保留关键证据、原意和作者语气。"
+policy:
+  allow_implicit_invocation: true

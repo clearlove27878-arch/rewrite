@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';img-src data:;base-uri 'none';form-action 'none'"><title>写作审读</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';img-src data:;base-uri 'none';form-action 'none'"><title>AI改写工具 · v1.0.0</title>
 <style>/*VENDORCSS*/</style><style>
 #rhythm{padding:18px 24px 12px;margin:12px 0 16px}
 #rhythm h2{margin:0}#curve{min-width:0;width:100%;overflow:hidden}#readout{color:#30515b}
@@ -17,7 +17,7 @@ main{margin:26px auto 100px}h1{font:700 clamp(25px,2.4vw,35px)/1.35 "SimSun",ser
 .workpanel{margin:20px 0 12px;padding:16px 22px;border-left:4px solid #17645b}.workpanel summary{cursor:pointer;color:#11554f;font-weight:700;font-size:18px}.workpanel .reading{max-width:45em;margin:20px auto;font:19px/2 "Songti SC",SimSun,serif;white-space:pre-wrap;overflow-wrap:anywhere}.workpanel p{margin:10px 0;line-height:1.75;color:#2d4449}.workpanel .why{padding:10px 15px;border-radius:8px;background:#fff5df;color:#63440f}.workpanel[open]{padding-bottom:22px}.workpanel summary:hover{color:#0b765c}
 @media(max-width:650px){.workpanel{padding:14px}.workpanel .reading{font-size:18px}}
 </style>
-<header><div><span class="brand">文</span><strong>写作审读</strong><b>R40</b><span class="sp"></span><button id="job">返修要求</button><button id="imp">导入批注</button><button id="exp">导出反馈</button><input type="file" id="upload" accept=".json" hidden></div></header>
+<header><div><span class="brand">文</span><strong>AI改写工具</strong><b>v1.0.0</b><span class="sp"></span><button id="job">返修要求</button><button id="imp">导入批注</button><button id="exp">导出反馈</button><input type="file" id="upload" accept=".json" hidden></div></header>
 <main><h1 id="title"></h1><div id="meta"></div><div id="cuts" hidden></div><div class="overview panel"><div><h2 id="stathead"></h2><div class="stat" id="stats"></div></div><div><h2>本稿复核重点</h2><div id="weights"></div></div></div>
 <section id="rhythm" class="panel"><div class="row"><h2>句长与段落</h2><select aria-label="选择对照段" id="seg" style="font:inherit;padding:.35em;color:#174c48;background:white;border:1px solid #9bbab7;border-radius:6px;max-width:100%"><option value="all">全文 · 各稿独立句序</option></select><span class="key">初稿</span><span id="newKey" class="key">返修稿</span><div class="sp"></div><div id="readout">按句序查看字数，点击定位原段</div></div><div id="curve"></div><div id="excerpt" style="font-size:17px;line-height:1.9;overflow-wrap:anywhere"></div></section><div id="outcome"></div>
 <div class="nav"><button id="all" class="on">全文</button><button id="flag">需复读</button><button id="change">有改动</button><button id="rated">已批注</button><input id="search" placeholder="在两稿中查找" aria-label="查找原句"><button id="prev" aria-label="上一段">↑</button><button id="next" aria-label="下一段">↓</button></div>
@@ -28,7 +28,7 @@ main{margin:26px auto 100px}h1{font:700 clamp(25px,2.4vw,35px)/1.35 "SimSun",ser
 const d=/*PAYLOAD*/, $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
 let filter='all',selected=0,visible=[],notes={},timer,dirty=false;
 const say=t=>{clearTimeout(timer);$('notice').textContent=t;$('notice').hidden=false;timer=setTimeout(()=>$('notice').hidden=true,3000)};
-$('title').textContent=document.title=d.title;
+$('title').textContent=d.title;document.title=d.title+' · AI改写工具';
 $('meta').textContent=(d.genre=='E'?'经济学论文':'小说')+'　/　'+(d.after?'初稿与返修稿对照':'原稿审读')+'　/　本地离线';
 $('stathead').textContent=d.after?'初稿 → 返修稿':'全文概况';
 $('stats').innerHTML=['正文净字数','句数','非空段','十字内短句','连续短句最长','最长句字数'].map((v,i)=>'<div><span>'+v+'</span><strong>'+d.stats[i]+(d.after?' → '+d.after[i]:'')+'</strong></div>').join('');
@@ -74,7 +74,7 @@ $('search').oninput=()=>{paint();if(visible.length&&scrollY>350)go(visible[0].i)
 $('body').onclick=e=>{const a=e.target.dataset;if(a.note){let m=$('m'+a.note);m.hidden=!m.hidden;if(!m.hidden)m.focus()}else if(a.vote){const n=notes[a.i]??={};n.vote=n.vote===a.vote?'':a.vote;dirty=true;e.target.parentElement.querySelectorAll('[data-vote]').forEach(b=>b.classList.toggle('on',b.dataset.vote===n.vote));tally()}};
 $('body').oninput=e=>{if(e.target.matches('.memo')){(notes[e.target.dataset.i]??={}).text=e.target.value;dirty=true;tally()}};
 $('exp').onclick=()=>{const rows=d.rows.filter(r=>touched(r.i)).map(r=>({i:r.i,original:r.text,revision:r.changed?r.plain:r.text,...notes[r.i]}));if(!rows.length){say('还没有评分或批注');return}
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'R40',doc:d.doc,pair:d.pair,genre:d.genre,rows},null,2)],{type:'application/json'}));a.download='R40_'+d.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,44)+'_人工反馈.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);dirty=false;say('已导出 '+rows.length+' 段反馈')};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'v1.0.0',tool:'rewrite',doc:d.doc,pair:d.pair,genre:d.genre,rows},null,2)],{type:'application/json'}));a.download='rewrite_v1.0.0_'+d.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,44)+'_人工反馈.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);dirty=false;say('已导出 '+rows.length+' 段反馈')};
 $('imp').onclick=()=>$('upload').click();$('upload').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(x.doc!==d.doc||x.pair!==d.pair||x.genre!==d.genre||!Array.isArray(x.rows))throw Error();let cp={...notes};for(const z of x.rows){if(!Number.isInteger(z.i)||!d.rows[z.i-1]||z.original!==d.rows[z.i-1].text)throw Error();if(!touched(z.i))cp[z.i]={vote:String(z.vote||''),text:String(z.text||'')}}notes=cp;paint();say('反馈已合并，保留本页已有批注')}catch{say('反馈与本次稿件不匹配')}e.target.value=''};
 $('job').onclick=()=>{$('prompt').value=d.task;$('dialog').showModal()};$('close').onclick=()=>$('dialog').close();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(d.task);$('dialog').close();say('已复制返修要求')}catch{$('prompt').select();if(document.execCommand('copy'))$('dialog').close()}};
@@ -147,7 +147,7 @@ function cutPreview(block,n){
  wrap.querySelector('.save').onclick=()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([generated()],{type:'text/plain;charset=utf-8'}));
-  a.download='R40_'+block.name+'_选定正文.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+  a.download='rewrite_v1.0.0_'+block.name+'_选定正文.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  };
  refresh();$('cuts').appendChild(wrap);$('cuts').hidden=false
 }
@@ -166,7 +166,7 @@ if(d.working){
  const words=document.createElement('div');words.className='reading';words.textContent=t.text;panel.append(words);
  const bar=document.createElement('div');bar.className='row';
  const save=document.createElement('button');save.className='primary savework';save.textContent='下载试读稿';
- save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.text],{type:'text/plain;charset=utf-8'}));a.download='R40_分段试读.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.text],{type:'text/plain;charset=utf-8'}));a.download='rewrite_v1.0.0_分段试读.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  const compare=document.createElement('button');compare.textContent='核对原稿与回稿';compare.onclick=()=>{panel.open=false;$('body').scrollIntoView({block:'start'})};
  bar.append(save,compare);panel.append(bar);$('cuts').before(panel);
 }

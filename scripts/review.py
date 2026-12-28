@@ -1,4 +1,4 @@
-"""R40 · local review, reversible cuts, revision checks and standalone report."""
+"""rewrite · local review, reversible cuts, revision checks and standalone report."""
 import sys,re,json,zipfile,hashlib,datetime,os,argparse
 from pathlib import Path
 from xml.etree import ElementTree as XML
@@ -287,7 +287,7 @@ def run(a):
  a.dst.mkdir(parents=True,exist_ok=False)
  for n,v in files.items():
   with (a.dst/n).open('x',encoding='utf8')as fp:fp.write(v)
- print(dump(dict(版本=m['version'],报告=str(a.dst/'审读.html'),首批=b['目标'],其他提示=b['其余警报'],退回=b['退回'],原稿可还原删节=len(b['专项']['直接删节']['改动']),回稿处置=info.get('返修稿动态复核',{}).get('建议'))))
+ print(dump(dict(工具=m['display_name'],版本=m['version'],报告=str(a.dst/'审读.html'),首批=b['目标'],其他提示=b['其余警报'],退回=b['退回'],原稿可还原删节=len(b['专项']['直接删节']['改动']),回稿处置=info.get('返修稿动态复核',{}).get('建议'))))
  return a.dst/'审读.html'
 def parser():
  p=argparse.ArgumentParser(description='经济学 E 或小说 N。输出必须是新文件夹。')
@@ -298,7 +298,7 @@ def parser():
  p.add_argument('--supplement',type=Path,help='一次局部补修，只接受程序指定的段号')
  p.add_argument('--plan',type=Path,help='改稿前的段落用途、关键内容与允许的范围')
  p.add_argument('--evidence',type=Path,help='原始材料摘录，JSON 对象，键为段号，值为原始文字')
- p.add_argument('--stable',action='store_true',help='仅使用原有流程，跳过 R40 语义建议')
+ p.add_argument('--stable',action='store_true',help='仅使用原有流程，跳过语义建议')
  p.set_defaults(green=False);p.add_argument('--title');return p
 if __name__=='__main__':
  try:run(parser().parse_args())

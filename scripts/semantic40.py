@@ -49,7 +49,7 @@ class Economics(nn.Module):
         expected = {k for k in self.state_dict() if not k.startswith('enc.')
                     or '.left.' in k or '.right.' in k}
         if set(weights) != expected:
-            raise ValueError('R40 权重键与推理结构不一致')
+            raise ValueError('语义复核权重键与推理结构不一致')
         self.load_state_dict(weights,strict=False)
 
     def forward(self,batch,mode):
@@ -131,6 +131,6 @@ def scores(mode,rows):
         x=torch.tensor([[s+[0]*(n-len(s)) for s in r] for r in group],dtype=torch.long)
         z=load()(x.unbind(1),mode)
         if not torch.isfinite(z).all():
-            raise ValueError('R40 评分异常，未给出建议')
+            raise ValueError('语义复核评分异常，未给出建议')
         result.extend(z.tolist())
     return result

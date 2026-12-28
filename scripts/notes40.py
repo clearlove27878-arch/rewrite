@@ -9,7 +9,7 @@ def inspect(ps,materials,protect):
     # Keep line numbers stable. Scoring never modifies a paragraph or expands a plan.
     sentences_by_line = [sentences(p) for p in ps]
     jobs={'edit':[], 'cloze':[], 'relation':[]}
-    out={'版本':'R40-B401','模式':'只读复核','跳过超长候选':0,'分句':[],'段间':[],'依据':[],'提示':{}}
+    out={'版本':'v1.0.0','权重':'B401','模式':'只读复核','跳过超长候选':0,'分句':[],'段间':[],'依据':[],'提示':{}}
     for i,ss in enumerate(sentences_by_line,1):
         if i in protect or not ss:
             continue
@@ -52,7 +52,7 @@ def inspect(ps,materials,protect):
         if v>0 and not protected and v>best.get(i,(-1,))[0]:
             best[i]=(v,j,tail)
     for i,(_,j,tail) in best.items():
-        note(i,'R40 · 分句',f'第{j}句末“{tail}”可能重述上文。核对主体和条件，有新增含义就保留。')
+        note(i,'分句',f'第{j}句末“{tail}”可能重述上文。核对主体和条件，有新增含义就保留。')
     for mode,key in [('cloze','段间'),('relation','依据')]:
         grouped={}
         for (_,i,*data),v in run(mode):
@@ -62,9 +62,9 @@ def inspect(ps,materials,protect):
             rec=dict(段=i,候选=[{'原句':r[1],'分数':round(r[0],5)} for r in choices],首选=top[1])
             if mode=='relation':
                 rec['待核句']=top[2]
-                note(i,'R40 · 材料定位','请对照原材料“'+top[1]+'”，复核该段结论。')
+                note(i,'材料定位','请对照原材料“'+top[1]+'”，复核该段结论。')
             elif top[1]!=choices[0][1] and top[0]-choices[0][0]>.25:
-                note(i,'R40 · 段间',f'复读第{i-1}段结尾和本段开头，检查“{top[1]}”承接的是哪项发现。')
+                note(i,'段间',f'复读第{i-1}段结尾和本段开头，检查“{top[1]}”承接的是哪项发现。')
             out[key].append(rec)
     return out
 
@@ -78,5 +78,5 @@ def integrate(ps,packet,info,files,other,dump):
         if int(i) in packet['目标']:
             lines.extend(f'第{i}段　{msg}' for label,msg in items)
     if lines and not other:
-        files['返修要求.txt']+='\n\nR40 复读线索，保留原定修改范围\n'+'\n'.join(lines[:8])
-    return stage+'已用 R40 复核。分句和段间提示仅供复读。'
+        files['返修要求.txt']+='\n\n语义复读线索，保留原定修改范围\n'+'\n'.join(lines[:8])
+    return stage+'已完成语义复核。分句和段间提示仅供复读。'
