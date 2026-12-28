@@ -59,6 +59,14 @@ def main():
     test(route('N',novel,n,4)==novel and 2 not in n['目标'] and n['专项']['分段'][0]['窗口'],'小说保留原声')
     w=check('N',['我只是听人说她上了船。'],['我亲眼看见她上了船。'])
     test(any(not z['阻断']for z in w['需核对']),'人物见闻')
+    from notes40 import inspect
+    from reader37 import reader
+    ref=reader('relation').layers[1].qkv
+    paragraphs=['试验前两组条件保持一致。上月各组的平均成本接近。','本月企业成本有所下降。样本中小厂降幅较大，但组间差异未通过显著性检验。']
+    context=inspect(paragraphs,{'2':'表中报告了小厂的成本降幅。各组均使用上月口径。'},[])
+    test(len(context['段间'])==1 and len(context['依据'])==1 and len(context['分句'])==1,'R40 三个分支')
+    test(context['分句'][0]['保护'] and not inspect(paragraphs,{},[2])['分句'],'R40 保留统计限定和保护段')
+    test(reader('relation').layers[1].qkv is ref,'R40 共享底层不改原读者')
     e=extra_checks(['本段,请核对符号。'],'E')
     print(json.dumps({'名称':'zh-writing-review','版本':v['version'],'校验文件':len(v['hashes']),'通过':items,'文本对照':engine,'标点':e['状态'],'标点示例命中':bool(e['段落'])},ensure_ascii=False))
 if __name__=='__main__':main()

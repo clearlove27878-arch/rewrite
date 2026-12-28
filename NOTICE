@@ -1,0 +1,8 @@
+zh-writing-review R40
+Copyright 2026 clearlove27878-arch and contributors
+
+Original code and project-authored weight updates are provided under Apache-2.0.
+The local readers contain modified hfl/rbt3 parameters and a tokenizer (Apache-2.0).
+Retrieval uses a modified BAAI/bge-small-zh-v1.5 model (MIT).
+Bundled uPlot and zhlint components retain their MIT notices.
+For component paths, changes and license texts, see assets/vendor/来源.md.

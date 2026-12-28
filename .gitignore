@@ -11,3 +11,19 @@ Thumbs.db
 *.docx
 *.doc
 *.pdf
+# Local drafts, credentials and generated reviews
+.env.*
+*.pem
+*.key
+*.ipynb
+**/审读.html
+**/检查.json
+**/复核.json
+**/语义复核.json
+**/用语与标点.json
+**/返修要求.txt
+**/*稿*.txt
+**/*删节*.txt
+**/*删改*.json
+**/*反馈*.json
+**/*盲评*.json

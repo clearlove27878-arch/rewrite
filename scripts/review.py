@@ -1,4 +1,4 @@
-"""R37 · local review, reversible cuts, revision checks and standalone report."""
+"""R40 · local review, reversible cuts, revision checks and standalone report."""
 import sys,re,json,zipfile,hashlib,datetime,os,argparse
 from pathlib import Path
 from xml.etree import ElementTree as XML
@@ -82,6 +82,7 @@ def render(g,s,packet,info,title,other=None,record=None,scope='',paired=False):
   cuts=[e for e in packet.get('专项',{}).get('直接删节',{}).get('改动',[]) if e['段']==i]
   beforeHtml=afterHtml=''
   suggestions=notes.get(i,[])+side.get(i,[])
+  suggestions.extend(info.get('审读40',{}).get('提示',{}).get(str(i),[]))
   for z in cuts:suggestions.append(['直接删节 · 原稿',z['删']+'　'+z['理由']])
   pending=info.get('专项回读',{})
   for z in pending.get('回稿专项',{}).get('直接删节',{}).get('改动',[]):
@@ -117,7 +118,7 @@ def render(g,s,packet,info,title,other=None,record=None,scope='',paired=False):
    lens=[nchar(a)for a in split(t)]))
  def stats(v):return [v[k]for k in ['字数','句数','段数','十字内','连续最长','最长句']]
  data=dict(title=title,newLengths=nums,newMap=positions,genre=g,doc=source(s),pair=source(other or ""),weight=special['权重'],rows=rows,stats=stats(before),
-   after=stats(pstats(tp))if other is not None else None,scope=scope,tool=engine,task=packet['给执笔者'],
+   after=stats(pstats(tp))if other is not None else None,scope=scope,tool=engine,task=info.get('本轮返修要求',packet['给执笔者']),
    trial=info.get('返修稿动态复核',{}),kept=info.get('自动候选段',[]),paired=paired,grouped='场景范围'in packet)
  data['cuts']=[]
  data['working']=info.get('试读预览')
@@ -257,6 +258,10 @@ def run(a):
  if '分段试读.txt' in files:
   trace=info['分段试读']
   info['试读预览']=dict(text=files['分段试读.txt'],kept=trace['保留底稿'],accepted=trace['采用返修供试读'],cuts=len(trace['工作稿删改'].get('改动',[])))
+ if a.mode=='E' and not getattr(a,'stable',False):
+  from notes40 import integrate
+  scope+='  '+integrate(paragraphs(other if other is not None else s),b,info,files,other is not None,dump)
+  if not other:info['本轮返修要求']=files['返修要求.txt']
  files['审读.html']=render(a.mode,s,b,info,a.title or a.src.stem,other,record,scope,paired=bool(a.compare))
  files['用语与标点.json']=dump(info['辅助检查'])
  trial=info.get('返修稿动态复核')
@@ -269,6 +274,8 @@ def run(a):
    if sec['复读提示']:follow.append('第'+i+'段　'+'　'.join(sec['复读提示']))
   for i,notes in info['辅助检查']['回稿'].get('段落',{}).items():
    follow+=['第'+i+'段　'+label+'　'+msg for label,msg in notes]
+  for i,items in info.get('审读40',{}).get('提示',{}).items():
+   follow.extend('第'+i+'段　'+label+'　'+msg for label,msg in items)
   files['复读要点.txt']='\n'.join(follow)
   files['语境核对.json']=dump(context)
  else:
@@ -291,6 +298,7 @@ def parser():
  p.add_argument('--supplement',type=Path,help='一次局部补修，只接受程序指定的段号')
  p.add_argument('--plan',type=Path,help='改稿前的段落用途、关键内容与允许的范围')
  p.add_argument('--evidence',type=Path,help='原始材料摘录，JSON 对象，键为段号，值为原始文字')
+ p.add_argument('--stable',action='store_true',help='仅使用原有流程，跳过 R40 语义建议')
  p.set_defaults(green=False);p.add_argument('--title');return p
 if __name__=='__main__':
  try:run(parser().parse_args())
